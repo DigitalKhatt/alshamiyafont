@@ -1180,59 +1180,62 @@ lookup adjustmarks {
   } adjustlowmarks;
 } adjustmarks;
 
-lookup adjustmkmk {
+lookup kernwordspacing {
+  feature kern;
 
-  feature mkmk;
-  
-  lookup adjustmkmk.space.1 {
-    pos kasratan <100 -180 0 0>;
-    pos waqf.jeem <50 150 0 0>;
-    pos waqf.sad <0 100 0 0>;
-    pos /^kaf.init.beforelam/ <0 0 100 0 >;
+  lookup kernwordspacing.base {
     pos /^kaf.init/ <0 0 100 0 >;
     pos /^alef.isol/ <70 0 70 0>;
     pos /^alef.fina/ <70 0 70 0>;
     pos /^heh.isol/ <70 0 70 0>;
     pos /^hamza.isol/ <70 0 70 0>;
     pos /^reh.fina/ <80 0 80 0>;
+  } kernwordspacing.base;
+
+  pos [/alef.isol/ /alef.fina/ /alef.fina.lamalef/]' (@marks?)' (@marks?)' space' /^kaf.init/'lookup kernwordspacing.base;
+  pos [/^heh.fina/ /^heh.isol/]' twodotsup'  @topmarks' (@waqfmarks?)' space' /^kaf.init/'lookup kernwordspacing.base;
+  pos [/^qaf.isol/]'  @topmarks' (@waqfmarks?)' space' /^kaf.init/'lookup kernwordspacing.base;
+  pos [/^noon.isol/ /^noon.fina.afterbeh/]' shadda' fatha' space' /^kaf.init/'lookup kernwordspacing.base;
+  pos /^dal.isol/' shadda' fatha' space' /^kaf.init/'lookup kernwordspacing.base;
+  pos [/^dal.fina/ /^dal.isol/]' onedotup' [damma sukun]' space' /^kaf.init/'lookup kernwordspacing.base;
+  pos /^noon.isol/' dammatanidgham' space' /^kaf.init/'lookup kernwordspacing.base;
+
+  pos /^lam.isol/' dammatanidgham' space' /^kaf.init/'lookup kernwordspacing.base;
+
+  pos [/^alef.isol/ /^alef.fina/]'lookup kernwordspacing.base  hamzaabove' [/fatha/ damma]' space' alef.isol' wasla';
+  pos [/^heh.isol/ /^hamza.isol/]'lookup kernwordspacing.base (twodotsup?)' (dammatanidgham|(damma meemiqlab))' (@waqfmarks?)' space' [/^lam.init/ /^endofaya/]';
+  pos /^reh.fina/' (onedotup?)' fathatan' /^alef.isol/'lookup kernwordspacing.base (@waqfmarks?)' space' /^alef.isol/' /^hamzabelow/';
+  #pos /^alef.fina/'lookup kernwordspacing.base maddahabove' space' /^alef.isol/' /^hamzaabove/;
+} kernwordspacing;
+
+# Space before an isolated alef carrying hamza below.
+lookup adjustmkmk.hamzabelow {
+  feature kern;
+  lookupflag UseMarkFilteringSet [hamzabelow];
+
+  lookup adjustmkmk.hamzabelow.1 {
+    pos /^alef.isol/ <0 0 50 0>;
+  } adjustmkmk.hamzabelow.1;
+
+  pos [/^lam.fina/ /^noon.fina/ /^waw.isol/ /^meem/ /^yehshape/ /^seen.fina/ /^sad/ /^ain/ /^seen/ /^reh/] space /^alef.isol/'lookup adjustmkmk.hamzabelow.1 hamzabelow';
+} adjustmkmk.hamzabelow;
+
+lookup adjustmkmk {
+
+  feature mkmk;
+
+  lookup adjustmkmk.space.1 {
+    pos kasratan <100 -180 0 0>;
+    pos waqf.jeem <50 150 0 0>;
+    pos waqf.sad <0 100 0 0>;
   } adjustmkmk.space.1;
 
-  pos heh.isol' twodotsup' kasratan'lookup adjustmkmk.space.1 waqf.sad' space' alef.isol' hamzabelow'; # page 419 line 12 بِعَوْرَةٍۖ إِن  
+  pos heh.isol' twodotsup' kasratan'lookup adjustmkmk.space.1 waqf.sad' space' alef.isol' hamzabelow'; # page 419 line 12 بِعَوْرَةٍۖ إِن
   pos heh.fina.afterlam' twodotsup' dammatan' waqf.jeem'lookup adjustmkmk.space.1 space' alef.isol' hamzaabove' damma'; # page 212 line 2 ذِلَّةٌۚ أُو۟لَٰٓئِكَ
   pos hah.isol' dammatan' waqf.sad'lookup adjustmkmk.space.1 space' alef.isol' wasla'; # page 354 line 10 مِصْبَاحٌۖ ٱلْمِصْبَاحُ
 
-  pos [/alef.isol/ /alef.fina/ /alef.fina.lamalef/]' (@marks?)' (@marks?)' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmk.space.1;
-  pos [/^heh.fina/ /^heh.isol/]' twodotsup'  @topmarks' (@waqfmarks?)' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmk.space.1;
-  pos [/^qaf.isol/]'  @topmarks' (@waqfmarks?)' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmk.space.1;
-  pos [/^noon.isol/ /^noon.fina.afterbeh/]' shadda' fatha' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmk.space.1;
-  pos /^dal.isol/' shadda' fatha' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmk.space.1;
-  pos [/^dal.fina/ /^dal.isol/]' onedotup' [damma sukun]' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmk.space.1;
-  pos /^noon.isol/' dammatanidgham' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmk.space.1;
-
-  pos /^lam.isol/' dammatanidgham' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmk.space.1;
-
-  pos [/^alef.isol/ /^alef.fina/]'lookup adjustmkmk.space.1  hamzaabove' [/fatha/ damma]' space' alef.isol' wasla';
-  pos [/^heh.isol/ /^hamza.isol/]'lookup adjustmkmk.space.1 (twodotsup?)' (dammatanidgham|(damma meemiqlab))' (@waqfmarks?)' space' [/^lam.init/ /^endofaya/]';
-  pos /^reh.fina/' (onedotup?)' fathatan' /^alef.isol/'lookup adjustmkmk.space.1 (@waqfmarks?)' space' /^alef.isol/' /^hamzabelow/';
-  #pos /^alef.fina/'lookup adjustmkmk.space.1 maddahabove' space' /^alef.isol/' /^hamzaabove/;    
-
-  # space alef hamzabelow
-
-  lookup adjustmkmk.hamzabelow {
-
-    feature mkmk;
-
-    lookupflag UseMarkFilteringSet [hamzabelow];
-
-    lookup adjustmkmk.hamzabelow.1 {
-      pos /^alef.isol/ <0 0 50 0>;
-    } adjustmkmk.hamzabelow.1;
-
-    pos [/^lam.fina/ /^noon.fina/ /^waw.isol/ /^meem/ /^yehshape/ /^seen.fina/ /^sad/ /^ain/ /^seen/ /^reh/] space /^alef.isol/'lookup adjustmkmk.hamzabelow.1 hamzabelow';
-
-
-  } adjustmkmk.hamzabelow;
-  
+  # Keep the intervening waqf at its normal attachment in the alef–kaf spacing context.
+  pos [/alef.isol/ /alef.fina/ /alef.fina.lamalef/]' (@marks?)' (@marks?)' space' /^kaf.init/';
 
   lookup adjustmkmk.l2 {					
     pos base /^tah/
@@ -1616,11 +1619,15 @@ lookup lowmarkafterwawandreh {
 
   pos /waw[.]fina|reh[.]fina/ (kasra?) /^behshape.init/ hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.2 kasra'lookup lowmarkafterwawandreh.hamzabelow.2;
 
-  pos /waw|reh/ [/alef.isol/ /smallalef.isol/]' /^behshape.init/'<0 0 100 0> [twodotsdown hamzabelow]';
-
   pos /waw|reh/ [/alef.isol/ /smallalef.isol/]' /^behshape.init/' onedotdown' [kasra]'<0 -70 0 0 >;
 
 } lowmarkafterwawandreh;
+
+lookup lowmarkafterwawandreh.kern {
+  feature kern;
+  lookupflag UseMarkFilteringSet [kasra kasratan onedotdown twodotsdown kasratanidgham hamzabelow smalllowmeem];
+  pos /waw|reh/ [/alef.isol/ /smallalef.isol/]' /^behshape.init/'<0 0 100 0> [twodotsdown hamzabelow]';
+} lowmarkafterwawandreh.kern;
 
 feature ccmp {	
   lookup setdecomp;	
@@ -2045,7 +2052,9 @@ feature curs {
 } curs;
 
 feature kern {  
-  lookup variouskern;	
+  lookup variouskern;
+  lookup lowmarkafterwawandreh.kern;
+  lookup adjustmkmk.hamzabelow;
 } kern;
 
 feature mark {
@@ -2064,6 +2073,11 @@ feature mkmk {
   lookup adjustmkmk;
   lookup adjustinterlineoverlap;
 } mkmk;
+
+# Apply the base sidebearings after attachment so marks keep their original positions.
+feature kern {
+  lookup kernwordspacing;
+} kern;
 
 feature basm {
   lookup basmala;
