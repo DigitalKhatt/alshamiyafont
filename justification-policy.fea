@@ -24,14 +24,12 @@ table(justdfa) alshamiya.experimental {
     render style FontSize { font_scale; normal_output; }
     render style FontSizeXScale { xscale_output; }
     render style AdaptiveMargins { xscale_output; }
-    render style SCLX { axis_output; }
     render style XScale { xscale_output; }
     render default { normal_output; }
   }
 
   linepolicy {
     stretch experimental;
-    shrink scale;
   }
 
   facts {
@@ -227,8 +225,4 @@ table(justdfa) alshamiya.experimental {
     stage Experimental;
     fill_shaped_spaces;
   }
-
-  shrinkpolicy standard { balance; }
-  shrinkpolicy scale { scale; }
-  shrinkpolicy sclx { fit_sclx 100; }
 };
