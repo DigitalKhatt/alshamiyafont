@@ -2096,3 +2096,5 @@ feature bism {
 feature cv01 {
   lookup glyphalternates;
 } cv01;
+
+include(justification-policy.fea);
