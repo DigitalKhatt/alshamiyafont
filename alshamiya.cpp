@@ -2282,18 +2282,11 @@ Lookup* Alshamiya::glyphalternates() {
         if (leftTatweel == 0) {
           newCode = glyphCode;
         }
-        auto leftTatweel2 = leftTatweel;
-        for (int i = 1; i <= 6; i++) {
-          leftTatweel2++;
-          if (leftTatweel2 > 6) {
-            leftTatweel2 = 6;
-          }
-          alternates.push_back({glyphCode, leftTatweel2, 0});
-        }
-        /*
-        for (double leftTatweel2 = leftTatweel + 1; leftTatweel2 <= std::min(valueLimits.maxLeft, 6.0); leftTatweel2 += 1) {
-          alternates.push_back({ glyphCode,leftTatweel2,0 });
-        }*/
+        // cv10 preserves the join on the expanded tooth. cv01 adds up to
+        // six more units to that width when the pair is justified.
+        const double limit = glyph.first == "behshape.medi.expa" ? valueLimits.maxLeft : 6.0;
+        for (int i = 1; i <= 6; ++i)
+          alternates.push_back({glyphCode, std::min(leftTatweel + i, limit), 0});
         alternateSubtable->alternates[newCode] = alternates;
       }
     }
@@ -2324,7 +2317,10 @@ Lookup* Alshamiya::glyphalternates() {
     };
 
     if (valueLimits.maxLeft > 0 && valueLimits.maxRight > 0) {
-      for (double leftTatweel = 0.5; leftTatweel <= std::min(valueLimits.maxLeft, 3.0); leftTatweel += 0.5) {
+      // A medial join can already carry 3.5 or 4 units from leftexpand
+      // when cv02 stretches the opposite side.
+      const double maxLeft = std::min(valueLimits.maxLeft, glyph.first.find(".medi") != std::string::npos ? 4.0 : 3.0);
+      for (double leftTatweel = 0.5; leftTatweel <= maxLeft; leftTatweel += 0.5) {
         std::vector<ExtendedGlyph> alternates;
         GlyphParameters parameters;
         parameters.lefttatweel = leftTatweel;

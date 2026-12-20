@@ -1220,6 +1220,14 @@ lookup adjustmkmk.hamzabelow {
   pos [/^lam.fina/ /^noon.fina/ /^waw.isol/ /^meem/ /^yehshape/ /^seen.fina/ /^sad/ /^ain/ /^seen/ /^reh/] space /^alef.isol/'lookup adjustmkmk.hamzabelow.1 hamzabelow';
 } adjustmkmk.hamzabelow;
 
+# Reattach children after moving their parent. OpenType can resolve the
+# vertical offset at attachment time. The hah stack has its own final offset.
+lookup followAdjustedMarks {
+  feature mkmk;
+  pos waw.isol (@marks?) hah.isol onedotdown kasra smalllowmeem';
+  pos kasra smalllowmeem'lookup defaultmkmk;
+} followAdjustedMarks;
+
 lookup adjustmkmk {
 
   feature mkmk;
@@ -1251,10 +1259,10 @@ lookup adjustmkmk {
     <anchor function defaulbaseanchorfortop> markClass [damma] <anchor function defaultopmarkanchor> @damma;
   } adjustmkmk.l3;
 
-  pos /^tah/' onedotup' [fatha damma]'lookup adjustmkmk.l3 [meemiqlab];
+  pos /^tah/' onedotup' [fatha damma]'lookup adjustmkmk.l3 meemiqlab'lookup defaultmkmk;
   
   
-  pos /^tah/' onedotup' [fatha damma shadda sukun fathatan dammatan fathatanidgham  dammatanidgham ]'lookup adjustmkmk.l2;
+  pos /^tah/' onedotup' [fatha damma shadda sukun fathatan dammatan fathatanidgham dammatanidgham]'lookup adjustmkmk.l2 (@topmarks?)'lookup defaultmkmk;
 
   
 
@@ -1291,8 +1299,9 @@ lookup adjustmkmk {
 
   pos /fehshape.init/' onedotup' @topmarks'<0 100 0 0> kaf.medi.beforelam;
   pos /lam.init/' @topmarks'<0 100 0 0> kaf.medi.beforelam;
-  pos /alef.isol/' hamzaabove' @topmarks'<20 50 0 0> /lam.init/' @topmarks'<-20 -20 0 0>;
-  pos kaf.medi' fatha' hamzaabove.joined'<-20 30 0 0> @topmarks'<0 170 0 0 >;
+  pos /alef.isol/' hamzaabove' @topmarks'<20 50 0 0> /lam.init/' @topmarks'<-20 -20 0 0> (@topmarks?)'lookup defaultmkmk;
+  lookup adjustmkmk.joinedVowel { pos @topmarks <0 170 0 0>; } adjustmkmk.joinedVowel;
+  pos kaf.medi' fatha' hamzaabove.joined'<-20 30 0 0> @topmarks'lookup defaultmkmk lookup adjustmkmk.joinedVowel;
   pos /behshape.init/' onedotup' shadda' @topmarks' /alef.fina/' maddahabove'<0 100 0 0 >; 
 
   # TODO behbeh ligature
@@ -1300,7 +1309,7 @@ lookup adjustmkmk {
   pos [reh.fina.afterbehshape]' [kasra fatha]' [behshape.init.beforebeh]' [twodotsdown]'<0 0 0 0>; 
   pos [behshape.init.beforebeh]' [onedotdown]' [kasra]'<0 0 0 0> [behshape.medi.afterbeh]' [twodotsdown]' [fatha]' [ain.fina]' [dammatanidgham]';
   pos [hamzaabove]' [fatha]'<0 0 0 0> [behshape.init.beforebeh]' [onedotup]' [shadda]' [fatha]'<0 0 0 0>;
-  pos [alef.isol]' [hamzaabove]'<0 0 0 0> [fatha]' [behshape.init.beforebeh]' ([twodotsdown]?)'[twodotsup shadda]' [fatha damma sukun]'<0 0 0 0>;
+  pos [alef.isol]' [hamzaabove]'<0 0 0 0> [fatha]'lookup defaultmkmk [behshape.init.beforebeh]' ([twodotsdown]?)'[twodotsup shadda]' [fatha damma sukun]'<0 0 0 0>;
 
   pos [tah.isol]' [dammatanidgham]' [waqf.meem]'<0 100 0 0>; 
 
@@ -1309,7 +1318,7 @@ lookup adjustmkmk {
   pos [waw.fina] [maddahabove] [hamza.isol] [kasra] [smalllowmeem]'<0 -100 0 0>;
   pos [waw.fina] [sukun] [meem.isol] [kasra] [smalllowmeem]'<0 -150 0 0>;
 
-  pos [alefmaksura.isol] [hamzabelow]'<-150 30 0 0> [kasra] [smalllowmeem];
+  pos [alefmaksura.isol] [hamzabelow]'<-150 30 0 0> kasra'lookup hamzaabovebelow.l2 smalllowmeem'lookup defaultmkmk;
 
   pos [lam.fina] [damma] [waqf.jeem]'<-180 -200 0 0>;
 
@@ -1391,16 +1400,22 @@ lookup adjustinterlineoverlap {
   } adjustinterlineoverlap.7;
 
   pos [heh.fina.afterlam] [damma] [smallwaw] [waqf.jeem]'lookup adjustinterlineoverlap.1 space [fehshape.init];
-  pos [heh.fina.afterlam] ([twodotsup] [dammatanidgham] [waqf.qaf])'lookup adjustinterlineoverlap.2;
+  pos heh.fina.afterlam twodotsup'lookup adjustinterlineoverlap.2
+      dammatanidgham'lookup defaultmarkdotmarkstop lookup adjustinterlineoverlap.2
+      waqf.qaf'lookup caltmkmk.waqfmarks.1 lookup adjustinterlineoverlap.2;
   
   pos [meem.fina.ii] [sukun] [waqf.jeem waqf.sad]'lookup adjustinterlineoverlap.3;
   pos [hamza.isol] [kasratanidgham ] [waqf.jeem]'lookup adjustinterlineoverlap.3; 
   pos [alef.fina] [maddahabove] [hamza.isol] [damma ] [waqf.qaf]'lookup adjustinterlineoverlap.3; 
-  pos [lam.fina]' ([shadda] [dammatanidgham] [waqf.qaf])'lookup adjustinterlineoverlap.4; 
+  pos lam.fina shadda'lookup adjustinterlineoverlap.4
+      dammatanidgham'lookup defaultmkmk lookup adjustinterlineoverlap.4
+      waqf.qaf'lookup caltmkmk.waqfmarks.2 lookup adjustinterlineoverlap.4;
   pos [lam.medi.laf]' [fathatan]' [alef.fina.laf]' [waqf.qaf]'lookup adjustinterlineoverlap.1;
   pos [lam.isol] [damma] [waqf.sad]'lookup adjustinterlineoverlap.1;  
   pos [waw.isol] [alef.isol] [smallhighroundedzero] [waqf.jeem]'lookup adjustinterlineoverlap.1; 
-  pos [heh.fina] ([twodotsup] [fathatanidgham fathatan] [waqf.jeem])'lookup adjustinterlineoverlap.5; 
+  pos heh.fina twodotsup'lookup adjustinterlineoverlap.5
+      [fathatanidgham fathatan]'lookup defaultmarkdotmarkstop lookup adjustinterlineoverlap.5
+      waqf.jeem'lookup caltmkmk.waqfmarks.1 lookup adjustinterlineoverlap.5;
   pos [dal.fina] [kasratanidgham] [waqf.sad]'lookup adjustinterlineoverlap.1; 
   pos [meem.fina.ii] [dammatan] [waqf.jeem]'lookup adjustinterlineoverlap.1;
   pos [lam.init.beforedal] [fatha] [dal.fina.afterlam] [kasratanidgham] [waqf.sad]'lookup adjustinterlineoverlap.1; 
@@ -1408,9 +1423,16 @@ lookup adjustinterlineoverlap {
   pos [lam.fina] [damma] [waqf.jeem]'lookup adjustinterlineoverlap.3;  
   pos [meem.fina.ii] [waqf.jeem]'lookup adjustinterlineoverlap.6; 
   pos [heh.fina] [kasra] [waqf.jeem]'lookup adjustinterlineoverlap.3; 
-  pos [heh.isol]' ([twodotsup] [dammatan] [waqf.jeem])'lookup adjustinterlineoverlap.5;
-  pos [qaf.isol]' ([dammatanidgham] [waqf.sad])'lookup adjustinterlineoverlap.2;
-  pos [fehshape.medi]' ([onedotup] [shadda] [fathatanidgham] [alef.fina] [waqf.sad])'lookup adjustinterlineoverlap.7; 
+  pos heh.isol twodotsup'lookup adjustinterlineoverlap.5
+      dammatan'lookup defaultmarkdotmarkstop lookup adjustinterlineoverlap.5
+      waqf.jeem'lookup caltmkmk.waqfmarks.1 lookup adjustinterlineoverlap.5;
+  pos qaf.isol dammatanidgham'lookup adjustinterlineoverlap.2
+      waqf.sad'lookup caltmkmk.waqfmarks.2 lookup adjustinterlineoverlap.2;
+  pos fehshape.medi onedotup'lookup adjustinterlineoverlap.7
+      shadda'lookup defaultmarkdotmarkstop lookup adjustinterlineoverlap.7
+      fathatanidgham'lookup defaultmkmk lookup adjustinterlineoverlap.7
+      alef.fina'
+      waqf.sad'lookup adjustinterlineoverlap.7;
 
 } adjustinterlineoverlap;
 
@@ -1554,7 +1576,14 @@ lookup lowmarkafterwawandreh {
   } lowmarkafterwawandreh.lowmarks.l6;
 
 
-  pos waw.isol' hah.isol'<0 0 0 0> onedotdown'<0 0 0 0> kasra'<0 0 0 0> smalllowmeem'<0 0 0 0>; 
+  lookup lowmarkafterwawandreh.hahStack {
+    pos [hah.isol onedotdown kasra smalllowmeem] <0 0 0 0>;
+  } lowmarkafterwawandreh.hahStack;
+
+  pos waw.isol hah.isol'lookup lowmarkafterwawandreh.hahStack
+      onedotdown'lookup caltmkmk.l1 lookup lowmarkafterwawandreh.hahStack
+      kasra'lookup caltmkmk.l1 lookup lowmarkafterwawandreh.hahStack
+      smalllowmeem'lookup defaultmkmk lookup lowmarkafterwawandreh.hahStack;
 
 
   pos /waw[.]isol|reh[.]isol/
@@ -1615,6 +1644,8 @@ lookup lowmarkafterwawandreh {
     <anchor function defaultbaseanchorforlow> markClass [hamzabelow] <anchor function defaullowmarkanchor> @hamzabelow;
   } lowmarkafterwawandreh.hamzabelow.2;
 
+  pos /waw[.]isol|reh[.]isol/ (kasra?) /^behshape.init/ hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.1
+      [kasra kasratan kasratanidgham]'lookup hamzaabovebelow.l2;
   pos /waw[.]isol|reh[.]isol/ (kasra?) /^behshape.init/ hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.1;
 
   pos /waw[.]fina|reh[.]fina/ (kasra?) /^behshape.init/ hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.2 kasra'lookup lowmarkafterwawandreh.hamzabelow.2;
@@ -2057,6 +2088,16 @@ feature kern {
   lookup adjustmkmk.hamzabelow;
 } kern;
 
+# Finish cursive offsets before the marks inherit the baseline.
+feature basm {
+  lookup basmala;
+  if isForCoreText {
+    lookup basmala.kern;
+  } else {
+    lookup basmala.curs;
+  }
+} basm;
+
 feature mark {
   lookup defaultmarkpositioncpp;
   lookup defaultdotmarks;
@@ -2070,6 +2111,7 @@ feature mkmk {
   lookup defaultmkmk;
   lookup caltmkmk;
   lookup lowmarkafterwawandreh;  
+  lookup followAdjustedMarks;
   lookup adjustmkmk;
   lookup adjustinterlineoverlap;
 } mkmk;
@@ -2078,15 +2120,6 @@ feature mkmk {
 feature kern {
   lookup kernwordspacing;
 } kern;
-
-feature basm {
-  lookup basmala;
-  if isForCoreText {
-    lookup basmala.kern;
-  } else {
-    lookup basmala.curs;
-  }
-} basm;
 
 feature bism {
   lookup basmalafatiha;  

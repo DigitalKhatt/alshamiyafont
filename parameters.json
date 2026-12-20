@@ -333,7 +333,7 @@
             }
         }
     },
-    "adjustmkmk_auto10": {
+    "adjustmkmk_auto9": {
         "subtable1": {
             "parameters": {
                 "kasra": [
@@ -351,7 +351,7 @@
             }
         }
     },
-    "adjustmkmk_auto11": {
+    "adjustmkmk_auto10": {
         "subtable1": {
             "parameters": {
                 "fatha": [
@@ -369,7 +369,7 @@
             }
         }
     },
-    "adjustmkmk_auto12": {
+    "adjustmkmk_auto11": {
         "subtable1": {
             "parameters": {
                 "fatha": [
@@ -381,7 +381,7 @@
             }
         }
     },
-    "adjustmkmk_auto13": {
+    "adjustmkmk_auto12": {
         "subtable1": {
             "parameters": {
                 "fatha": [
@@ -393,7 +393,7 @@
             }
         }
     },
-    "adjustmkmk_auto14": {
+    "adjustmkmk_auto13": {
         "subtable1": {
             "parameters": {
                 "fatha": [
@@ -411,7 +411,7 @@
             }
         }
     },
-    "adjustmkmk_auto15": {
+    "adjustmkmk_auto14": {
         "subtable1": {
             "parameters": {
                 "damma": [
@@ -435,7 +435,7 @@
             }
         }
     },
-    "adjustmkmk_auto17": {
+    "adjustmkmk_auto16": {
         "subtable1": {
             "parameters": {
                 "waqf.jeem": [
@@ -459,7 +459,7 @@
             }
         }
     },
-    "adjustmkmk_auto8": {
+    "adjustmkmk_auto7": {
         "subtable1": {
             "parameters": {
                 "fatha": [
@@ -4551,7 +4551,7 @@
             }
         }
     },
-    "lowmarkafterwawandreh_auto1": {
+    "lowmarkafterwawandreh.hahStack": {
         "subtable1": {
             "parameters": {
                 "hah.isol": [
@@ -4559,37 +4559,19 @@
                     -6,
                     0,
                     0
-                ]
-            }
-        }
-    },
-    "lowmarkafterwawandreh_auto2": {
-        "subtable1": {
-            "parameters": {
+                ],
                 "onedotdown": [
                     115,
                     107,
                     0,
                     0
-                ]
-            }
-        }
-    },
-    "lowmarkafterwawandreh_auto3": {
-        "subtable1": {
-            "parameters": {
+                ],
                 "kasra": [
                     155,
                     561,
                     0,
                     0
-                ]
-            }
-        }
-    },
-    "lowmarkafterwawandreh_auto4": {
-        "subtable1": {
-            "parameters": {
+                ],
                 "smalllowmeem": [
                     -199,
                     225,
